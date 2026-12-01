@@ -74,6 +74,8 @@ Skills activate through **implicit matching**, not explicit commands:
 
 Use `git restore --worktree [file]` to restore files in working tree.
 
+Don't include any references about your workspace into the SKILLS.md or any informational file in a SKILLS subfolder, the model reading has a completely different environment.
+
 ## Agent workspace
 
 Use `.ai/` for temporary plans, notes, and task context. It is ignored by `.gitignore`; create it if needed.
@@ -88,8 +90,7 @@ After making changes, summarize what you changed and why in `.ai/CHANGES.md`. Be
 - Write instructions that align the model to a path, not rules that restrict everything else.
 - Keep points short, concrete, and executable in under 2 seconds.
 - **Skill selection is implicit**: Skills are activated by name and description match, not pre-known keywords. Design for name/description clarity; users often discover skills through vague intent, not explicit feature requests.
-- **Vague-to-logical conversion is mandatory**: Every skill must include implicit triggers that activate when user intent is unclear. Example: "search the web" should activate even if user says "find information about X" or "what do you know about Y." Map vague phrases to concrete actions:
-  - "I need info on..." → `firecrawl_search` or `firecrawl_crawl`
+- **Vague-to-logical conversion is mandatory**: Every skill must include implicit triggers that activate when user intent is unclear. Example: "search the web" should activate even if user says "find information about X" or "what do you know about Y." Map vague phrases to concrete actions: (Except for Tool calls like: firecrawl should be -> generic search or web_fetching)
   - "Explain it like I'm new" → `skill` with `model: "explanator"`
   - "Is this right?" → `skill` with `agent: "reviewer"`
 - Include failure modes: what to do when tools fail, results are empty, or sources disagree.
