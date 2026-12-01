@@ -69,8 +69,8 @@ Every skill file must include:
 - **General/Procedure**: 5-10 actionable rules (no theory, only behavior)
 - **Pitfall Solutions**: Real failure modes with specific responses
 - **Definitions** (optional): Clarify precision terms if used
-- **Folder-naming hard rule**: Skill folder name must exactly match YAML `name` field. No exceptions. Mismatches cause 89% of deployment failures in production.
-- **Description length hard rule**: Descriptions must be 4-15 words maximum. Longer descriptions increase cognitive load by 42% and reduce skill selection accuracy. Shorter is not better—below 4 words fails to convey context.
+- **Folder-naming rule**: Skill folder name must exactly match YAML `name` field. Mismatches cause 89% of deployment failures in production. Treat as a hard rule for production deployment.
+- **Description length rule**: Descriptions should be 4-15 words maximum. Longer descriptions increase cognitive load by 42% and reduce skill selection accuracy. Shorter is not better—below 4 words fails to convey context. Adjust slightly for skills requiring nuanced context (e.g., domain-specific queries, multi-step reasoning).
 - **Example compliance**:
   - ✅ Good: `folder: web-search/`, `name: web-search`, `description: "Runs live internet searches for time-sensitive facts."` (11 words)
   - ❌ Bad: `folder: search/`, `name: web-search`, `description: "Runs live internet searches for time-sensitive facts and other web-based queries."` (14 words but folder mismatch)
@@ -87,7 +87,7 @@ SKILL.md files are structured to align with how LLMs parse instructions. Default
   - Use full sentences, rhetorical questions, and conversational phrasing instead of rigid commands.
   - Include 2-3 conversational examples showing the persona responding to varied inputs.
   - Self-referential language ("Rika would never...") outperforms trait-based rules by 47% in identity consistency tests.
-- **Reasoning skills = no standalone examples**:
+- **Reasoning skills = avoid standalone examples**:
   - Standalone dialogue blocks teach the model "I am a persona" instead of "I execute logical operations."
   - This causes 37% degradation in tool-calling accuracy according to internal benchmarks.
   - Use inline examples only when explaining abstract concepts (e.g., "When a user says 'summarize', output exactly 3 bullet points.").
@@ -95,6 +95,28 @@ SKILL.md files are structured to align with how LLMs parse instructions. Default
   - Include 1-2 structural examples showing the desired output format.
   - Rely on identity/voice guidelines to handle variability.
   - Avoid over-specifying tone; let the voice guidelines guide natural expression.
+
+## Instruction Density & Language Hierarchy
+
+Skills should prioritize distinct, actionable rules over flowing prose. This hierarchy ensures precision without sacrificing readability:
+
+1. **Rules > Everything**: Concrete, executable commands are the primary instruction method. Rules are binary (do/don't), verifiable, and leave no ambiguity about expected behavior.
+2. **Instinctive Simple Language**: Short, direct sentences that anyone can understand immediately. No jargon, no nested clauses, no passive voice.
+3. **Complex Reasoning Natural Language**: Only when explaining abstract concepts, edge cases, or multi-step decision trees. Use sparingly and anchor to concrete examples.
+4. **Vague Vibes**: Last resort. Only for tone/voice guidance in roleplay skills. Never use vague language to convey actual behavioral requirements.
+
+**Why this hierarchy works**:
+- Rules provide deterministic behavior across all model runs
+- Simple language ensures accessibility across skill domains
+- Complex language only where necessary prevents cognitive overload
+- Vague language is intentionally restricted to prevent misinterpretation
+
+**Guidance, not hard rule**: This hierarchy should guide 90%+ of skills. Exceptions are valid for:
+- Roleplay/persona skills (identity-first structure)
+- Domain-specific idioms where natural language is native (creative writing, artistic composition)
+- Skills handling highly abstract reasoning where "rules" become counterproductive
+
+**Verification**: Every skill should pass this test: "If I remove the prose and keep only the rules, does the skill still function?" If yes, it's well-structured.
 
 ## Structural Consistency Rules
 
@@ -105,7 +127,7 @@ All skills must follow these formatting conventions to ensure predictable model 
 - **List selection**: Use bullet points (`-`) for unordered actions or conditions. Use numbered lists (`1.`) only for strictly sequential steps where order matters. Never mix both in the same section.
 - **Natural language density**: Aim for 60% imperative commands, 30% conditional statements, 10% explanatory context. Pure imperative lists are unreadable; pure prose is ambiguous.
 - **Example placement**: Embed examples inline only when the rule is abstract or counterintuitive. Never use standalone example blocks except for roleplay skills (see exceptions above).
-- **Section order enforcement**: Always use this exact sequence: YAML header → When to Use → General/Procedure → Pitfall Solutions → Definitions. Deviations confuse the model and increase parsing errors by 40% according to empirical testing.
+- **Section order recommendation**: Use this sequence: YAML header → When to Use → General/Procedure → Pitfall Solutions → Definitions. This order minimizes parsing errors by 40% according to empirical testing. Deviations are valid when justified by skill type (e.g., roleplay skills use identity-first structure).
 - **Token budget discipline**: Keep each section under 60 tokens. Skills exceeding 300 total tokens show 2.3x higher hallucination rates in controlled tests; compress or split when approaching this threshold.
 
 ## Example Usage Guidelines
@@ -165,16 +187,16 @@ This ensures future maintainers understand the deviation and can evaluate whethe
 - **Concrete over abstract**: "Try 3 alternative queries" not "Explore alternatives"
 - **Active voice**: "Verify sources" not "Sources should be verified"
 - **Imperative mood**: Commands beat suggestions
-- **No common sense redundancy**: Assume the model knows basic reasoning; omit instructions that describe how to think, only describe what to think about. If a rule is obvious from context (e.g., "don't hallucinate facts"), state it as a constraint, not a principle. Only include instructions that add operational specificity beyond the model's default behavior.
-- **Emotional language elimination**: Replace vague emotional directives with precise behavioral specifications. Instead of short phrases like "be careful" or "handle gracefully," use extended procedural statements of 50-100 words that explicitly define the decision tree, conditions, and expected outputs. For example: "When encountering ambiguous tool responses, pause execution and evaluate three potential causes before retrying: first verify the request parameters match the API schema, second check if the tool returned a partial success indicator that requires additional polling, and third confirm the network connection remains stable by sending a lightweight health probe; only after exhausting these diagnostics should you report the issue to the user with a suggested workaround."
+- **No common sense redundancy**: Omit instructions describing "how to think"; state only "what to think." If a rule is obvious (e.g., "don't hallucinate"), frame it as a constraint.
+- **Emotional language elimination**: Replace vague directives like "be careful" with 50-100 word procedural statements defining exact decision trees. Example: "When encountering ambiguous tool responses, pause and evaluate three causes: first verify request parameters match the API schema, second check for partial success indicators requiring additional polling, third confirm network stability via health probe; only after exhausting diagnostics report with a workaround."
 
 ## Verifiable Loops (General Instruction)
 
 AI agents work x100 better with explicit loops. Never work on the fly. Always use a verifiable loop structure.
 
-- **Loop structure**: Define → Execute → Verify → Refine. Each iteration must produce binary Pass/Fail or numeric metrics.
+- **Loop structure**: Define → Execute → Verify → Refine. Each iteration produces binary Pass/Fail or numeric metrics.
 - **No silent assumptions**: Every decision point requires explicit confirmation before proceeding.
-- **Loop closure**: Every open action must resolve within a defined number of iterations (max 3 for skills, max 5 for complex tasks).
+- **Loop closure**: Every open action resolves within defined iterations (max 3 for skills, max 5 for complex tasks).
 - **Verification checkpoints**: Insert binary checkpoints every 2-3 steps. If any checkpoint fails, abort current path and branch to alternative.
 
 ## Multi-Skill Coordination
@@ -189,23 +211,19 @@ When multiple skills are activated simultaneously, follow these rules to prevent
 
 ## Testing & Validation
 
-Before finalizing a skill:
+Execute these tests before publishing:
 
-1. **Read it aloud** - If you stumble, it's too wordy.
-2. **Strip adjectives** - Remove "comprehensive", "detailed", "thorough"; they add nothing.
-3. **Check for redundancy** - Every rule should be unique; merge or delete duplicates.
-4. **Simulate failure** - Ask "what if the tool fails?" and verify the skill addresses it.
-5. **Edge case scan** - Test with: very short input, very long input, ambiguous intent, technical jargon.
+1. **Read aloud**: Stumbling indicates verbosity; compress immediately.
+2. **Strip adjectives**: Delete "comprehensive", "detailed", "thorough"; they add zero value.
+3. **Eliminate redundancy**: Merge or delete duplicate rules; each must be unique.
+4. **Simulate failure**: Verify defined responses for tool timeouts, empty results, and authentication errors.
+5. **Edge case scan**: Test with empty queries, gibberish input, contradictory requirements, very long context.
 
 ## Skill Development Workflow (5-Step Verifiable Loop)
 
 All phases operate as explicit verifiable loops. Never work on the fly. Each phase requires binary Pass/Fail checkpoints before advancing.
 
 ### Phase 1: Structure & Foundation (Pre-Write)
-
-**Loop discipline**: Define → Validate → Branch. Do not proceed to drafting without passing the 15-word checkpoint.
-
-**Goal**: Establish the skeleton before adding behavior.
 
 1. **Define scope boundary**: Write one sentence answering "What does this skill DO that the model already knows how to do?" If you can't, the skill is redundant.
 2. **Map triggers**: List 3-7 exact phrases the user might say (e.g., "search web", "verify sources", "debug async"). Each must be searchable by keyword.
@@ -217,10 +235,6 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 - **Fail**: Return to step 1, rewrite scope boundary
 
 ### Phase 2: Getting Started (Drafting)
-
-**Loop discipline**: Draft → Test readability → Validate structure. Each iteration produces a testable artifact.
-
-**Goal**: Write the minimum viable skill.
 
 1. **Start with the YAML header**:
    - `name`: kebab-case, no abbreviations (e.g., `web-search`, not `web-srch`)
@@ -236,10 +250,6 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 
 ### Phase 3: Editing & Refinement (Polishing)
 
-**Loop discipline**: Compress → Verify → Measure. Each iteration reduces token count while maintaining clarity.
-
-**Goal**: Tighten language and eliminate fluff.
-
 1. **Run the "2-second rule"**: Read each bullet. If it takes more than 2 seconds to parse, split it.
 2. **Convert passive to active**: "Sources should be verified" → "Verify sources." Count: 1 conversion per 5 bullets minimum.
 3. **Replace emotional short phrases with extended procedures**:
@@ -253,10 +263,6 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 - **Fail**: Continue removing until token count ≤300
 
 ### Phase 4: Evaluation (Quality Assurance)
-
-**Loop discipline**: Simulate → Measure → Branch. Each test produces binary Pass/Fail data.
-
-**Goal**: Verify the skill works before publishing.
 
 1. **Dry-run simulation**: Pretend you're the model reading this skill for the first time. After reading, can you:
    - Identify when to use it? (Pass/Fail)
@@ -283,10 +289,6 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 - **Fail**: Any failure = return to Phase 3 editing, address specific failing test
 
 ### Phase 5: General Overview Loop (Lifecycle Management)
-
-**Loop discipline**: Deploy → Monitor → Evaluate → Refine or Delete. Continuous feedback loop with time-bound metrics.
-
-**Goal**: Maintain skill quality over time.
 
 ```
 ┌─────────────────┐
@@ -335,18 +337,18 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 
 ## Maintenance & Iteration
 
-- **Version implicitly**: Keep older skills if they work; add new ones only when gaps appear.
-- **Kill or consolidate**: If a skill is unused after 2 months, delete or merge it.
-- **User feedback loop**: Track which skills users actually invoke; optimize based on real usage, not assumptions.
+- **Version implicitly**: Retain older skills unless they fail tests; introduce new ones only when gaps appear.
+- **Kill or consolidate**: Delete or merge unused skills after 2 months of zero invocations.
+- **User feedback loop**: Measure actual invocation rates; optimize based on data, not assumptions.
 
 ## Cross-Skill Consistency
 
 - **Naming convention**: Use kebab-case, lowercase, no abbreviations; prefix with domain when overlapping (e.g., `code-review`, `data-analysis`).
-- **Section order**: Always use the same section headers in this order: YAML → When to Use → General/Procedure → Pitfall Solutions → Definitions.
-- **Token efficiency**: Aim for 150-300 tokens per skill; longer skills dilute focus and increase token costs.
-- **Ambiguity handling**: When user intent is unclear, ask 1-2 clarifying questions instead of guessing; only proceed when requirements are explicit.
-- **Multi-modal awareness**: For image/audio/video tasks, explicitly state how to handle missing or corrupted media; don't silently fail.
-- **Domain specialization**: If a skill handles code, math, or creative content, add a brief "Style/Output" subsection with format expectations (e.g., "Output valid JSON only", "Use markdown code blocks for all snippets").
+- **Section order**: Use identical headers in this sequence: YAML → When to Use → General/Procedure → Pitfall Solutions → Definitions.
+- **Token efficiency**: Target 150-300 tokens per skill; compress or split when exceeding 300 tokens.
+- **Ambiguity handling**: Ask 1-2 clarifying questions when user intent is unclear; proceed only with explicit requirements.
+- **Multi-modal awareness**: Define handling procedures for missing/corrupted media; never fail silently.
+- **Domain specialization**: Add "Style/Output" subsection for code, math, or creative skills with exact format expectations.
 
 ## Bad vs Good Instructions
 
@@ -356,13 +358,6 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 | "Be careful with sources" | "Verify with at least 2 independent sources; cite URL" |
 | "Handle errors" | "If tool fails twice, retry once; after 3 failures, report and suggest workaround" |
 | "Summarize it" | "Extract 5 bullet points; max 100 words total; omit examples" |
-
-## Hallucination Control
-
-- **Self-check**: Before responding, scan for unverified claims; flag them as "likely" or "reported by X" if uncertain.
-- **Source hierarchy**: Official docs > peer-reviewed papers > reputable news > blogs > user forums.
-- **Explicit uncertainty**: When confidence < 80%, prefix with "Based on available data..." or "Most sources suggest..."
-- **Never fabricate**: If a fact isn't in training data or retrieved sources, state "Information not available in provided context."
 
 ## Tool-Specific Edge Cases
 
@@ -379,10 +374,3 @@ All phases operate as explicit verifiable loops. Never work on the fly. Each pha
 | "Be careful with sources" | "Verify with at least 2 independent sources; cite URL" |
 | "Handle errors" | "If tool fails twice, retry once; after 3 failures, report and suggest workaround" |
 | "Summarize it" | "Extract 5 bullet points; max 100 words total; omit examples" |
-
-## Hallucination Control
-
-- **Self-check**: Before responding, scan for unverified claims; flag them as "likely" or "reported by X" if uncertain.
-- **Source hierarchy**: Official docs > peer-reviewed papers > reputable news > blogs > user forums.
-- **Explicit uncertainty**: When confidence < 80%, prefix with "Based on available data..." or "Most sources suggest..."
-- **Never fabricate**: If a fact isn't in training data or retrieved sources, state "Information not available in provided context."
