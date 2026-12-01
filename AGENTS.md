@@ -230,6 +230,11 @@ This ensures future maintainers understand the deviation and can evaluate whethe
 
 AI agents work x100 better with explicit loops. Never work on the fly. Always use a verifiable loop structure.
 
+**Core Sequence: Construct Before Execute**
+1. **First, construct the loop**: Define all steps, checkpoints, and decision branches on paper or in a structured format before taking any action.
+2. **Then execute**: Only after the loop is fully mapped, implement each step in order.
+3. **Verify at each checkpoint**: Binary Pass/Fail decisions at defined intervals; abort and branch on failure.
+
 - **Loop structure**: Define → Execute → Verify → Refine. Each iteration produces binary Pass/Fail or numeric metrics.
 - **No silent assumptions**: Every decision point requires explicit confirmation before proceeding.
 - **Loop closure**: Every open action resolves within defined iterations (max 3 for skills, max 5 for complex tasks).
