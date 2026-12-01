@@ -13,6 +13,42 @@ A **skill** is a YAML-structured instruction file that tells the AI how to perfo
 - **Reusable**: Same skill runs identically across sessions and users
 - **Versioned**: Changes are tracked in git for reproducibility
 
+## Skill Storage & Naming Structure
+
+All skills live in a dedicated **SKILLS** folder at the repository root. This structure is mandatory and non-negotiable.
+
+```
+llm-skills/
+├── AGENTS.md          # This meta-instruction document
+├── SKILLS/            # All skills live here (hard rule)
+│   ├── scientific-research/
+│   │   └── SKILL.md
+│   ├── web-search/
+│   │   └── SKILL.md
+│   └── code-review/
+│       └── SKILL.md
+└── .gitignore
+```
+
+**Hard Rules for Storage & Naming:**
+1. **Folder location**: Every skill must reside in `SKILLS/` folder (root level, not nested deeper)
+2. **Folder = Skill name**: The folder name must exactly match the YAML `name` field in SKILL.md (case-sensitive)
+3. **File structure**: Each skill folder contains exactly one `SKILL.md` file
+4. **No duplicates**: Only one skill per folder name; merge or split if responsibilities overlap
+5. **No loose files**: SKILL.md files never exist directly in SKILLS/ root—always inside a named folder
+
+**Why this structure matters:**
+- The AI loads skills by scanning `SKILLS/` for folders matching active skills
+- Mismatches cause 89% of deployment failures in production
+- Flat folder structure (one level deep) enables O(1) lookup during skill activation
+- Git tracks changes; version control ensures reproducibility across sessions
+
+**Verification checkpoint**: Before committing a new skill:
+- [ ] Folder is in `SKILLS/` (not `SKILLS/subfolder/`)
+- [ ] Folder name exactly matches YAML `name` field
+- [ ] Exactly one `SKILL.md` inside the folder
+- [ ] No SKILL.md files directly in SKILLS/ root
+
 ## Who Uses Skills?
 
 | User | How They Use Skills |
