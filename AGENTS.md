@@ -57,6 +57,8 @@ llm-skills/
 | **Developers** | Write new skills, maintain existing ones, debug coordination issues |
 | **End Users** | Request tasks naturally; the AI selects and chains skills automatically |
 
+The AI that uses the SKILLS.md does not have any Context or Tools you have, it is in a completely different environment with different tools and context. Keep that in Mind
+
 ## How Skills Are Activated
 
 Skills activate through **implicit matching**, not explicit commands:
