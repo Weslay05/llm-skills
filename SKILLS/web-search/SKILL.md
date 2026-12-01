@@ -1,6 +1,6 @@
 ---
 name: web-search
-description: Runs live internet searches.
+description: "Runs live internet searches"
 ---
 
 ## General Instructions

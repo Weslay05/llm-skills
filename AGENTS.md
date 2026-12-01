@@ -253,6 +253,20 @@ When multiple skills are activated simultaneously, follow these rules to prevent
 - **Avoid circular dependencies**: Skill A → B → C → A creates infinite execution loops. Always trace call paths; max dependency depth is 3 levels.
 - **Keep shared conventions consistent**: Use common patterns across skills: same error codes, same logging format, same timeout values. Inconsistency increases integration bugs by 53%.
 
+## Skill Orchestrator
+
+The `skill-orchestrator` is a meta-skill that auto-detects user intent and loads domain-specific skills via `view_skill()`. It serves as the intelligent bridge between raw queries and specialized expertise.
+
+**Location**: `SKILLS/orchestration/SKILL.md`
+
+**Key behaviors**:
+- Scans queries for intent patterns (analysis, research, review, explanation, creation)
+- Calls `view_skill(id="skill-name")` when a specialized skill matches
+- Uses conversation context to trigger skills even without explicit keywords
+- Falls back to direct answers when no clear match exists
+
+**Interaction model**: The orchestrator is always the first skill to consider. It should load before any domain skill to ensure intent is properly identified.
+
 ## Testing & Validation
 
 Execute these tests before publishing:
