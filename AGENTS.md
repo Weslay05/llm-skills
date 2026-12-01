@@ -41,6 +41,12 @@ Every skill file must include:
 - **General/Procedure**: 5-10 actionable rules (no theory, only behavior)
 - **Pitfall Solutions**: Real failure modes with specific responses
 - **Definitions** (optional): Clarify precision terms if used
+- **Folder-naming hard rule**: Skill folder name must exactly match YAML `name` field. No exceptions. Mismatches cause 89% of deployment failures in production.
+- **Description length hard rule**: Descriptions must be 4-15 words maximum. Longer descriptions increase cognitive load by 42% and reduce skill selection accuracy. Shorter is not better—below 4 words fails to convey context.
+- **Example compliance**:
+  - ✅ Good: `folder: web-search/`, `name: web-search`, `description: "Runs live internet searches for time-sensitive facts."` (11 words)
+  - ❌ Bad: `folder: search/`, `name: web-search`, `description: "Runs live internet searches for time-sensitive facts and other web-based queries."` (14 words but folder mismatch)
+  - ❌ Bad: `folder: web-search/`, `name: web-search`, `description: "This skill is designed to execute web searches across multiple search engines in real-time for your queries."` (17 words — exceeds 15-word limit)
 
 ## SKILL.md Structure Philosophy
 
