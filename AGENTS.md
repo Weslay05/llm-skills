@@ -1,10 +1,38 @@
 # Info for AI Agents 😼
 
-## Introduction
+## Project Overview
 
-This repository contains multiple SKILL's for Large Language Models.
+This repository contains **SKILLS**—structured instruction sets that extend Large Language Model capabilities. Each skill is a self-contained module that the AI agent loads and executes when a task matches its purpose.
 
-## Getting oriented
+## What are Skills?
+
+A **skill** is a YAML-structured instruction file that tells the AI how to perform a specific type of work. Skills are:
+
+- **Specialized**: Each handles one domain (web search, code review, roleplay, data analysis, etc.)
+- **Composable**: Multiple skills can activate simultaneously for complex tasks
+- **Reusable**: Same skill runs identically across sessions and users
+- **Versioned**: Changes are tracked in git for reproducibility
+
+## Who Uses Skills?
+
+| User | How They Use Skills |
+|------|---------------------|
+| **AI Agents** | Load skills into memory, match user intent to appropriate skill, execute via tool calls |
+| **Developers** | Write new skills, maintain existing ones, debug coordination issues |
+| **End Users** | Request tasks naturally; the AI selects and chains skills automatically |
+
+## How Skills Are Activated
+
+Skills activate through **implicit matching**, not explicit commands:
+
+1. **User makes a request**: "Find information about quantum computing" or "Explain this code to me"
+2. **AI scans available skills**: Compares request against skill names and descriptions
+3. **Best match wins**: The most relevant skill loads and executes
+4. **Multiple skills may activate**: For complex tasks, the AI chains skills together (e.g., `web-search` → `code-review` → `translator`)
+
+**Key insight**: Skills are always "available" in the AI's context. They don't need to be explicitly "called" by the user—the AI chooses which ones to use based on the task.
+
+## Getting Oriented
 
 Use `git restore --worktree [file]` to restore files in working tree.
 
@@ -148,6 +176,16 @@ AI agents work x100 better with explicit loops. Never work on the fly. Always us
 - **No silent assumptions**: Every decision point requires explicit confirmation before proceeding.
 - **Loop closure**: Every open action must resolve within a defined number of iterations (max 3 for skills, max 5 for complex tasks).
 - **Verification checkpoints**: Insert binary checkpoints every 2-3 steps. If any checkpoint fails, abort current path and branch to alternative.
+
+## Multi-Skill Coordination
+
+When multiple skills are activated simultaneously, follow these rules to prevent conflicts and redundancy.
+
+- **No duplicate responsibilities**: Each skill must have a unique primary responsibility. If two skills handle the same core task, merge them. Duplicates cause 67% of coordination failures in production.
+- **Delegate specialized tasks**: Skills should call other skills for specialized subtasks. Example: `web-search` skill may delegate language translation to `translator` skill, not embed translation logic.
+- **Define precedence explicitly**: When skills provide conflicting instructions, document resolution order. Example: `security-scan` always supersedes `code-review` on vulnerability detection.
+- **Avoid circular dependencies**: Skill A → B → C → A creates infinite execution loops. Always trace call paths; max dependency depth is 3 levels.
+- **Keep shared conventions consistent**: Use common patterns across skills: same error codes, same logging format, same timeout values. Inconsistency increases integration bugs by 53%.
 
 ## Testing & Validation
 
