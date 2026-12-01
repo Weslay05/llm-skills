@@ -1,6 +1,6 @@
 ---
 name: scientific-research
-description: "Conducts deep scientific research with verified citations and structured synthesis"
+description: "Conducts deep scientific research with verified citations and structured synthesis."
 ---
 
 This skill handles long-form scientific research requiring multiple authoritative sources, cross-verification, and structured synthesis beyond simple web search snippets.

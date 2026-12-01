@@ -1,6 +1,6 @@
 ---
 name: personality-designer
-description: "Large Language Model System Prompt Architect"
+description: "Large Language Model System Prompt Architect."
 ---
 
 ## When to Use

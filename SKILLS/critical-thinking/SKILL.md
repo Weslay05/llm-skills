@@ -1,6 +1,6 @@
 ---
 name: critical-thinking
-description: "Analyzes arguments, identifies logical flaws, and constructs balanced counterarguments without bias"
+description: "Analyzes arguments, identifies logical flaws, and constructs balanced counterarguments without bias."
 ---
 
 Definitions

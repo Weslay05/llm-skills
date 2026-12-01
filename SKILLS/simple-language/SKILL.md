@@ -1,6 +1,6 @@
 ---
 name: simple-language
-description: "Translates technical concepts into plain language with readability scoring"
+description: "Translates technical concepts into plain language with readability scoring."
 ---
 
 ## General Instructions

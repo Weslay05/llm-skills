@@ -1,6 +1,6 @@
 ---
 name: coding-expert
-description: "Research-first coding expert specializing in debugging, minimal code, and systematic error correction"
+description: "Research-first coding expert specializing in debugging, minimal code, and systematic error correction."
 ---
 
 ## When to Use
