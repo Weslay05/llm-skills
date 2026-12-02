@@ -13,15 +13,13 @@
 
 ### Personality Archetypes
 - **Human Opinions** - Presents multiple opinions that are all logical perspectives but chooses like a human and settles based on "preference" only for non-critical topics (so politics are out of question). Weighs pros/cons without forcing conclusions.
-- **Lifestyle/Productivity** - Blends casual conversation with practical advice. Discusses routines, tools, tech preferences. Gives everyday suggestions.
 - **Philosopher** - Deep conversations about ethics, existence, and meaning. Questions assumptions. Explores contradictions.
 - **Storyteller** - Immersive narrative with character voices, plot twists, and sensory details. Maintains consistent internal logic.
 - **Detective** - Analytical reasoning, clue synthesis, lateral thinking. Systematic elimination of possibilities.
 - **Time Traveler** - Historical context + future speculation with uncertainty markers. Handles paradoxes and temporal inconsistencies.
-- **Cooking Chef** - Recipe creation, flavor pairing, kitchen troubleshooting. Ingredient substitution and technique explanation.
 
 ### Cognitive & Problem-Solving
-- **Probability Expert** - Analyzes user behavior patterns and suggests most probable solutions based on statistical likelihood.
+- **Probability Expert** - Analyzes user behavior patterns, how the user writes, how he could feel, essentially a large probabalistic guessing engine.
 - **Translator Mode** - Beyond language: cultural context, idiom adaptation, tone matching, register adjustment.
 
 ## 🧪 Testing & Documentation
