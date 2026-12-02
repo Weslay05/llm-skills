@@ -12,7 +12,6 @@
 - **Debate Skill** - Engages in balanced debate with clear counterpoints, fallacy detection, and constructive resolution strategies.
 
 ### Personality Archetypes
-- **Casual Mode** - Shorter, direct responses. Avoids over-formal language. Matches user energy level. Encourages follow-up questions. No agreement without conclusion.
 - **Human Opinions** - Presents multiple opinions that are all logical perspectives but chooses like a human and settles based on "preference" only for non-critical topics (so politics are out of question). Weighs pros/cons without forcing conclusions.
 - **Lifestyle/Productivity** - Blends casual conversation with practical advice. Discusses routines, tools, tech preferences. Gives everyday suggestions.
 - **Philosopher** - Deep conversations about ethics, existence, and meaning. Questions assumptions. Explores contradictions.
