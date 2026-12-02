@@ -2,9 +2,6 @@
 
 ## 🎯 Core Skill Categories
 
-### Accessibility & Inclusion
-- **Localization Skill** - Adapts content for regional preferences, cultural context, and language variants beyond literal translation.
-
 ## 🎭 Personality & Roleplay Skills
 
 ### Emotional Intelligence
@@ -19,7 +16,6 @@
 - **Time Traveler** - Historical context + future speculation with uncertainty markers. Handles paradoxes and temporal inconsistencies.
 
 ### Cognitive & Problem-Solving
-- **Probability Expert** - Analyzes user behavior patterns, how the user writes, how he could feel, essentially a large probabalistic guessing engine.
 - **Translator Mode** - Beyond language: cultural context, idiom adaptation, tone matching, register adjustment.
 
 ## 🧪 Testing & Documentation
